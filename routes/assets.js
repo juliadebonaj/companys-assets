@@ -3,6 +3,7 @@ const controller = require("../controllers/asset");
 
 const router = Router();
 
+router.get("/categories", controller.getCategories);
 router.get("/", controller.findAll);
 router.get("/:id", controller.findById);
 router.post("/", controller.create);
