@@ -8,7 +8,9 @@ const createTable = `
     serialNumber TEXT NOT NULL UNIQUE,
     owner TEXT NOT NULL,
     status TEXT NOT NULL,
-    acquisitionDate TEXT NOT NULL
+    acquisitionDate TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );
 `;
 
