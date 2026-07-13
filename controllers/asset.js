@@ -11,7 +11,8 @@ const create = (req, res) => {
 
 // Read all
 const findAll = (req, res) => {
-  Asset.findAll((err, data) => {
+  const { sort, order } = req.query;
+  Asset.findAll(sort, order, (err, data) => {
     if (err) return res.status(500).json({ error: err.message });
     res.json(data);
   });

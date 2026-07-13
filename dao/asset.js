@@ -22,8 +22,12 @@ class Asset {
     });
   }
 
-  findAll(callback) {
-    const sql = `SELECT * FROM assets`;
+  findAll(sort, order, callback) {
+    const ALLOWED_SORT = ["name", "acquisitionDate"];
+    const ALLOWED_ORDER = ["asc", "desc"];
+    const col = ALLOWED_SORT.includes(sort) ? sort : "name";
+    const dir = ALLOWED_ORDER.includes(order) ? order.toUpperCase() : "ASC";
+    const sql = `SELECT * FROM assets ORDER BY ${col} ${dir}`;
     this.db.all(sql, (err, data) => callback(err, data));
   }
 
