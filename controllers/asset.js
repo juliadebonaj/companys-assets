@@ -1,6 +1,8 @@
 const dbConn = require("../infra/connection");
 const Asset = require("../dao/asset")(dbConn);
 
+const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
 // Create
 const create = (req, res) => {
   Asset.save(req.body, (err, asset) => {
@@ -11,8 +13,11 @@ const create = (req, res) => {
 
 // Read all
 const findAll = (req, res) => {
-  const { sort, order } = req.query;
-  Asset.findAll(sort, order, (err, data) => {
+  const { sort, order, category, startDate, endDate, dateField } = req.query;
+  if ((startDate && !DATE_REGEX.test(startDate)) || (endDate && !DATE_REGEX.test(endDate))) {
+    return res.status(400).json({ error: "Formato de data inválido. Use YYYY-MM-DD." });
+  }
+  Asset.findAll({ sort, order, category, startDate, endDate, dateField }, (err, data) => {
     if (err) return res.status(500).json({ error: err.message });
     res.json(data);
   });
@@ -45,4 +50,12 @@ const remove = (req, res) => {
   });
 };
 
-module.exports = { create, findAll, findById, update, remove };
+// Categories
+const getCategories = (req, res) => {
+  Asset.listCategories((err, data) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(data);
+  });
+};
+
+module.exports = { create, findAll, findById, update, remove, getCategories };

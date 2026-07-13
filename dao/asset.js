@@ -5,8 +5,8 @@ class Asset {
 
   save(asset, callback) {
     const sql = `
-      INSERT INTO assets (id, name, type, serialNumber, owner, status, acquisitionDate)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO assets (id, name, type, serialNumber, owner, status, acquisitionDate, category)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `;
     const params = [
       asset.id,
@@ -16,19 +16,36 @@ class Asset {
       asset.owner,
       asset.status,
       asset.acquisitionDate,
+      asset.category || null,
     ];
     this.db.run(sql, params, function (err) {
       callback(err, err ? null : asset);
     });
   }
 
-  findAll(sort, order, callback) {
-    const ALLOWED_SORT = ["name", "acquisitionDate"];
+  findAll({ sort, order, category, startDate, endDate, dateField } = {}, callback) {
+    const ALLOWED_SORT = ["id", "name", "acquisitionDate", "created_at"];
     const ALLOWED_ORDER = ["asc", "desc"];
+    const ALLOWED_DATE_FIELD = ["created_at", "updated_at"];
+
     const col = ALLOWED_SORT.includes(sort) ? sort : "name";
     const dir = ALLOWED_ORDER.includes(order) ? order.toUpperCase() : "ASC";
-    const sql = `SELECT * FROM assets ORDER BY ${col} ${dir}`;
-    this.db.all(sql, (err, data) => callback(err, data));
+    const field = ALLOWED_DATE_FIELD.includes(dateField) ? dateField : "created_at";
+
+    const conditions = ["1=1"];
+    const params = [];
+
+    if (category) {
+      conditions.push("category = ?");
+      params.push(category);
+    }
+    if (startDate && endDate) {
+      conditions.push(`${field} BETWEEN ? AND ?`);
+      params.push(startDate, endDate);
+    }
+
+    const sql = `SELECT * FROM assets WHERE ${conditions.join(" AND ")} ORDER BY ${col} ${dir}`;
+    this.db.all(sql, params, (err, data) => callback(err, data));
   }
 
   findById(id, callback) {
@@ -39,7 +56,7 @@ class Asset {
   update(id, asset, callback) {
     const sql = `
       UPDATE assets
-      SET name = ?, type = ?, serialNumber = ?, owner = ?, status = ?, acquisitionDate = ?
+      SET name = ?, type = ?, serialNumber = ?, owner = ?, status = ?, acquisitionDate = ?, category = ?, updated_at = CURRENT_TIMESTAMP
       WHERE id = ?
     `;
     const params = [
@@ -49,6 +66,7 @@ class Asset {
       asset.owner,
       asset.status,
       asset.acquisitionDate,
+      asset.category || null,
       id,
     ];
     this.db.run(sql, params, function (err) {
@@ -61,6 +79,11 @@ class Asset {
     this.db.run(sql, [id], function (err) {
       callback(err, this ? this.changes : 0);
     });
+  }
+
+  listCategories(callback) {
+    const sql = `SELECT DISTINCT category FROM assets WHERE category IS NOT NULL ORDER BY category ASC`;
+    this.db.all(sql, (err, rows) => callback(err, rows ? rows.map(r => r.category) : []));
   }
 }
 

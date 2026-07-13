@@ -198,6 +198,23 @@
       font-size: 13px; color: #6a7178;
       margin-bottom: 8px;
     }
+
+    /* Filter bar */
+    .filter-bar {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .filter-bar select, .filter-bar input[type="date"] {
+      height: 36px; border: 1px solid #bcc3ca;
+      border-radius: 4px; padding: 0 8px; font-size: 14px;
+      color: #32363a; background: #fff; outline: none;
+    }
+    .filter-bar select:focus, .filter-bar input[type="date"]:focus {
+      border-color: #0070f2;
+    }
+    .filter-label {
+      font-size: 12px; font-weight: 600; color: #6a7178;
+    }
   </style>
 </head>
 <body>
@@ -241,6 +258,23 @@
     </button>
   </div>
 
+  <div class="filter-bar">
+    <span class="filter-label">Categoria:</span>
+    <select id="filterCategory">
+      <option value="">Todas</option>
+    </select>
+    <span class="filter-label">De:</span>
+    <input type="date" id="filterStart" title="Data inicial"/>
+    <span class="filter-label">Até:</span>
+    <input type="date" id="filterEnd" title="Data final"/>
+    <select id="filterDateField">
+      <option value="created_at">Criado em</option>
+      <option value="updated_at">Atualizado em</option>
+    </select>
+    <button class="btn btn-ghost" onclick="applyFilters()">Filtrar</button>
+    <button class="btn btn-ghost" onclick="clearFilters()">Limpar</button>
+  </div>
+
   <div class="table-wrap">
     <table>
       <thead>
@@ -248,6 +282,7 @@
           <th>ID</th>
           <th>Nome</th>
           <th>Tipo</th>
+          <th>Categoria</th>
           <th>Nº de Série</th>
           <th>Proprietário</th>
           <th>Status</th>
@@ -256,7 +291,7 @@
         </tr>
       </thead>
       <tbody id="assetsTable">
-        <tr><td colspan="8"><div class="empty-state">
+        <tr><td colspan="9"><div class="empty-state">
           <svg width="48" height="48" fill="none" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="10" stroke="#6a7178" stroke-width="1.5"/>
             <path d="M12 8v4M12 16h.01" stroke="#6a7178" stroke-width="2" stroke-linecap="round"/>
@@ -314,6 +349,10 @@
       <div class="form-row required">
         <label>Data de Aquisição</label>
         <input type="date" id="fieldDate"/>
+      </div>
+      <div class="form-row">
+        <label>Categoria</label>
+        <input type="text" id="fieldCategory" placeholder="Ex: Notebooks"/>
       </div>
     </div>
     <div class="modal-footer">
@@ -376,12 +415,49 @@
     }
   }
 
+  async function loadCategories() {
+    try {
+      const res = await fetch(`${API}/categories`);
+      const cats = await res.json();
+      const sel = document.getElementById('filterCategory');
+      sel.innerHTML = '<option value="">Todas</option>';
+      cats.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c; opt.textContent = c;
+        sel.appendChild(opt);
+      });
+    } catch (e) {}
+  }
+
+  function applyFilters() {
+    const category = document.getElementById('filterCategory').value;
+    const startDate = document.getElementById('filterStart').value;
+    const endDate = document.getElementById('filterEnd').value;
+    const dateField = document.getElementById('filterDateField').value;
+    const params = new URLSearchParams();
+    if (category) params.set('category', category);
+    if (startDate) params.set('startDate', startDate);
+    if (endDate) params.set('endDate', endDate);
+    if (startDate || endDate) params.set('dateField', dateField);
+    fetch(`${API}?${params}`)
+      .then(r => r.json())
+      .then(renderTable)
+      .catch(() => showToast('Erro ao filtrar ativos', 'error'));
+  }
+
+  function clearFilters() {
+    document.getElementById('filterCategory').value = '';
+    document.getElementById('filterStart').value = '';
+    document.getElementById('filterEnd').value = '';
+    loadAssets();
+  }
+
   function renderTable(assets) {
     const tbody = document.getElementById('assetsTable');
     document.getElementById('countInfo').textContent = `${assets.length} ativo(s)`;
 
     if (assets.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">
+      tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state">
         <svg width="48" height="48" fill="none" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="10" stroke="#6a7178" stroke-width="1.5"/>
           <path d="M12 8v4M12 16h.01" stroke="#6a7178" stroke-width="2" stroke-linecap="round"/>
@@ -396,6 +472,7 @@
         <td><code style="font-size:12px;color:#6a7178;">${a.id}</code></td>
         <td><strong>${a.name}</strong></td>
         <td>${a.type}</td>
+        <td>${a.category || '<span style="color:#bcc3ca">—</span>'}</td>
         <td><code style="font-size:12px;">${a.serialNumber}</code></td>
         <td>
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:4px;">
@@ -468,6 +545,7 @@
     document.getElementById('fieldOwner').value = '';
     document.getElementById('fieldStatus').value = 'in_use';
     document.getElementById('fieldDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('fieldCategory').value = '';
     document.getElementById('modalOverlay').classList.add('open');
   }
 
@@ -480,6 +558,7 @@
     document.getElementById('fieldOwner').value = asset.owner;
     document.getElementById('fieldStatus').value = asset.status;
     document.getElementById('fieldDate').value = asset.acquisitionDate;
+    document.getElementById('fieldCategory').value = asset.category || '';
     document.getElementById('modalOverlay').classList.add('open');
   }
 
@@ -496,6 +575,7 @@
       owner: document.getElementById('fieldOwner').value.trim(),
       status: document.getElementById('fieldStatus').value,
       acquisitionDate: document.getElementById('fieldDate').value,
+      category: document.getElementById('fieldCategory').value.trim() || null,
     };
 
     if (!body.name || !body.type || !body.serialNumber || !body.owner || !body.acquisitionDate) {
@@ -559,6 +639,7 @@
   });
 
   loadAssets();
+  loadCategories();
 </script>
 </body>
 </html>
