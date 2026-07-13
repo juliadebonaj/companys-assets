@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gerenciamento de Ativos</title>
+  <link rel="stylesheet" href="https://ui5.sap.com/resources/sap/ui/core/themes/sap_horizon/library.css"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "72", "72full", Arial, sans-serif;
+      background: #f5f6f7;
+      color: #32363a;
+      min-height: 100vh;
+    }
+
+    /* Shell Bar */
+    .shell-bar {
+      background: #0070f2;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 24px;
+      height: 48px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+    .shell-bar .logo { font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+    .shell-bar .subtitle { font-size: 13px; opacity: 0.85; }
+    .shell-bar .spacer { flex: 1; }
+    .shell-bar .user-icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #fff; color: #0070f2;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Page Content */
+    .page { padding: 24px; max-width: 1200px; margin: 0 auto; }
+
+    .page-title {
+      font-size: 20px; font-weight: 600; color: #32363a;
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .page-title svg { color: #0070f2; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .toolbar .spacer { flex: 1; }
+
+    .search-box {
+      display: flex; align-items: center;
+      border: 1px solid #bcc3ca; border-radius: 4px;
+      background: #fff; padding: 0 8px; gap: 6px;
+      height: 36px; min-width: 240px;
+    }
+    .search-box input {
+      border: none; outline: none; font-size: 14px;
+      color: #32363a; background: transparent; width: 100%;
+    }
+    .search-box svg { color: #6a7178; flex-shrink: 0; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 0 16px; height: 36px; border-radius: 4px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      border: none; transition: background 0.15s;
+    }
+    .btn-primary { background: #0070f2; color: #fff; }
+    .btn-primary:hover { background: #0057b7; }
+    .btn-ghost {
+      background: #fff; color: #0070f2;
+      border: 1px solid #0070f2;
+    }
+    .btn-ghost:hover { background: #e8f1fd; }
+    .btn-danger { background: #fff; color: #bb0000; border: 1px solid #bb0000; }
+    .btn-danger:hover { background: #ffeaea; }
+    .btn-sm { height: 28px; padding: 0 10px; font-size: 12px; }
+
+    /* Table */
+    .table-wrap {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { background: #f5f6f7; }
+    th {
+      text-align: left; padding: 10px 16px;
+      font-size: 12px; font-weight: 700;
+      color: #6a7178; text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid #e5e5e5;
+    }
+    td {
+      padding: 12px 16px; font-size: 14px;
+      border-bottom: 1px solid #f0f0f0;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f5f9ff; }
+
+    /* Status Badge */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 10px; border-radius: 12px;
+      font-size: 12px; font-weight: 600;
+    }
+    .badge-in_use    { background: #e8f5e9; color: #1b7c3d; }
+    .badge-in_stock  { background: #e8f1fd; color: #0057b7; }
+    .badge-maintenance { background: #fff3e0; color: #c15700; }
+    .badge-retired   { background: #ffeaea; color: #bb0000; }
+
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-in_use { background: #1b7c3d; }
+    .dot-in_stock { background: #0057b7; }
+    .dot-maintenance { background: #c15700; }
+    .dot-retired { background: #bb0000; }
+
+    /* Actions column */
+    .actions { display: flex; gap: 6px; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center; padding: 60px 20px; color: #6a7178;
+    }
+    .empty-state svg { margin-bottom: 12px; opacity: 0.4; }
+    .empty-state p { font-size: 15px; }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.4); z-index: 100;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #fff; border-radius: 8px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      width: 480px; max-width: 95vw;
+      overflow: hidden;
+    }
+    .modal-header {
+      background: #0070f2; color: #fff;
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-header h2 { font-size: 16px; font-weight: 600; }
+    .modal-header .close-btn {
+      background: none; border: none; color: #fff;
+      cursor: pointer; font-size: 20px; line-height: 1;
+    }
+    .modal-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-footer {
+      padding: 12px 20px;
+      display: flex; justify-content: flex-end; gap: 8px;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    .form-row { display: flex; flex-direction: column; gap: 4px; }
+    .form-row label { font-size: 12px; font-weight: 600; color: #6a7178; }
+    .form-row input, .form-row select {
+      border: 1px solid #bcc3ca; border-radius: 4px;
+      padding: 8px 10px; font-size: 14px; color: #32363a;
+      outline: none; transition: border 0.15s;
+    }
+    .form-row input:focus, .form-row select:focus { border-color: #0070f2; }
+    .form-row.required label::after { content: " *"; color: #bb0000; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: #32363a; color: #fff;
+      padding: 12px 20px; border-radius: 6px;
+      font-size: 14px; z-index: 200;
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transform: translateY(80px); opacity: 0;
+      transition: all 0.3s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { background: #1b7c3d; }
+    .toast.error { background: #bb0000; }
+
+    /* Info bar */
+    .info-bar {
+      font-size: 13px; color: #6a7178;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Shell Bar -->
+<div class="shell-bar">
+  <span class="logo">ASSETS</span>
+  <div class="spacer"></div>
+  <div class="user-icon">
+    <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" stroke="#0070f2" stroke-width="2"/>
+      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#0070f2" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Page -->
+<div class="page">
+  <div class="page-title">
+    <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+      <path d="M2 7h20M2 12h20M2 17h20" stroke="#0070f2" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    Ativos de TI
+  </div>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" stroke="#6a7178" stroke-width="2"/>
+        <path d="M16.5 16.5l4 4" stroke="#6a7178" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input id="searchInput" type="text" placeholder="Buscar por nome, tipo ou proprietário..."/>
+    </div>
+    <div class="spacer"></div>
+    <span class="info-bar" id="countInfo"></span>
+    <button class="btn btn-primary" onclick="openCreateModal()">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      Novo Ativo
+    </button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Tipo</th>
+          <th>Nº de Série</th>
+          <th>Proprietário</th>
+          <th>Status</th>
+          <th>Aquisição</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="assetsTable">
+        <tr><td colspan="8"><div class="empty-state">
+          <svg width="48" height="48" fill="none" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" stroke="#6a7178" stroke-width="1.5"/>
+            <path d="M12 8v4M12 16h.01" stroke="#6a7178" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <p>Carregando ativos...</p>
+        </div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal Criar/Editar -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Novo Ativo</h2>
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="fieldId"/>
+      <div class="form-row required">
+        <label>Nome</label>
+        <input type="text" id="fieldName" placeholder="Ex: MacBook Pro 14"/>
+      </div>
+      <div class="form-row required">
+        <label>Tipo</label>
+        <select id="fieldType">
+          <option value="">Selecione...</option>
+          <option value="Notebook">Notebook</option>
+          <option value="Monitor">Monitor</option>
+          <option value="Mobile">Mobile</option>
+          <option value="Network">Network</option>
+          <option value="Peripheral">Peripheral</option>
+          <option value="Server">Server</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-row required">
+        <label>Nº de Série</label>
+        <input type="text" id="fieldSerial" placeholder="Ex: SN-MBP-0001"/>
+      </div>
+      <div class="form-row required">
+        <label>Proprietário</label>
+        <input type="text" id="fieldOwner" placeholder="Ex: João Silva"/>
+      </div>
+      <div class="form-row required">
+        <label>Status</label>
+        <select id="fieldStatus">
+          <option value="in_use">Em uso</option>
+          <option value="in_stock">Em estoque</option>
+          <option value="maintenance">Manutenção</option>
+          <option value="retired">Aposentado</option>
+        </select>
+      </div>
+      <div class="form-row required">
+        <label>Data de Aquisição</label>
+        <input type="date" id="fieldDate"/>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveAsset()">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24">
+          <path d="M5 12l5 5L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Salvar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Confirmar Delete -->
+<div class="modal-overlay" id="deleteOverlay">
+  <div class="modal">
+    <div class="modal-header" style="background:#bb0000;">
+      <h2>Confirmar Exclusão</h2>
+      <button class="close-btn" onclick="closeDeleteModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:14px;">Tem certeza que deseja excluir o ativo <strong id="deleteAssetName"></strong>?</p>
+      <p style="font-size:12px; color:#6a7178;">Esta ação não pode ser desfeita.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeDeleteModal()">Cancelar</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24">
+          <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke="#bb0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Excluir
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  const API = '/assets';
+  let allAssets = [];
+  let deleteTargetId = null;
+
+  const statusLabel = {
+    in_use: 'Em uso',
+    in_stock: 'Em estoque',
+    maintenance: 'Manutenção',
+    retired: 'Aposentado'
+  };
+
+  async function loadAssets() {
+    try {
+      const res = await fetch(API);
+      allAssets = await res.json();
+      renderTable(allAssets);
+    } catch (e) {
+      showToast('Erro ao carregar ativos', 'error');
+    }
+  }
+
+  function renderTable(assets) {
+    const tbody = document.getElementById('assetsTable');
+    document.getElementById('countInfo').textContent = `${assets.length} ativo(s)`;
+
+    if (assets.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">
+        <svg width="48" height="48" fill="none" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" stroke="#6a7178" stroke-width="1.5"/>
+          <path d="M12 8v4M12 16h.01" stroke="#6a7178" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <p>Nenhum ativo encontrado.</p>
+      </div></td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = assets.map(a => `
+      <tr>
+        <td><code style="font-size:12px;color:#6a7178;">${a.id}</code></td>
+        <td><strong>${a.name}</strong></td>
+        <td>${a.type}</td>
+        <td><code style="font-size:12px;">${a.serialNumber}</code></td>
+        <td>
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:4px;">
+            <circle cx="12" cy="8" r="4" stroke="#6a7178" stroke-width="1.5"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#6a7178" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          ${a.owner}
+        </td>
+        <td>
+          <span class="badge badge-${a.status}">
+            <span class="dot dot-${a.status}"></span>
+            ${statusLabel[a.status] || a.status}
+          </span>
+        </td>
+        <td>${formatDate(a.acquisitionDate)}</td>
+        <td>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" onclick='openEditModal(${JSON.stringify(a)})' title="Editar">
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24">
+                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="#0070f2" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="#0070f2" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Editar
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="openDeleteModal('${a.id}','${a.name}')" title="Excluir">
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24">
+                <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke="#bb0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Excluir
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function typeIcon(type) {
+    const icons = {
+      Notebook: '💻', Monitor: '🖥️', Mobile: '📱',
+      Network: '🌐', Peripheral: '⌨️', Server: '🖧', Other: '📦'
+    };
+    return icons[type] || '📦';
+  }
+
+  function formatDate(d) {
+    if (!d) return '-';
+    const [y, m, day] = d.split('-');
+    return `${day}/${m}/${y}`;
+  }
+
+  // Search
+  document.getElementById('searchInput').addEventListener('input', function() {
+    const q = this.value.toLowerCase();
+    const filtered = allAssets.filter(a =>
+      a.name.toLowerCase().includes(q) ||
+      a.type.toLowerCase().includes(q) ||
+      a.owner.toLowerCase().includes(q) ||
+      a.id.toLowerCase().includes(q)
+    );
+    renderTable(filtered);
+  });
+
+  // Modal Create
+  function openCreateModal() {
+    document.getElementById('modalTitle').textContent = 'Novo Ativo';
+    document.getElementById('fieldId').value = '';
+    document.getElementById('fieldName').value = '';
+    document.getElementById('fieldType').value = '';
+    document.getElementById('fieldSerial').value = '';
+    document.getElementById('fieldOwner').value = '';
+    document.getElementById('fieldStatus').value = 'in_use';
+    document.getElementById('fieldDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+
+  function openEditModal(asset) {
+    document.getElementById('modalTitle').textContent = 'Editar Ativo';
+    document.getElementById('fieldId').value = asset.id;
+    document.getElementById('fieldName').value = asset.name;
+    document.getElementById('fieldType').value = asset.type;
+    document.getElementById('fieldSerial').value = asset.serialNumber;
+    document.getElementById('fieldOwner').value = asset.owner;
+    document.getElementById('fieldStatus').value = asset.status;
+    document.getElementById('fieldDate').value = asset.acquisitionDate;
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  async function saveAsset() {
+    const id = document.getElementById('fieldId').value;
+    const body = {
+      name: document.getElementById('fieldName').value.trim(),
+      type: document.getElementById('fieldType').value,
+      serialNumber: document.getElementById('fieldSerial').value.trim(),
+      owner: document.getElementById('fieldOwner').value.trim(),
+      status: document.getElementById('fieldStatus').value,
+      acquisitionDate: document.getElementById('fieldDate').value,
+    };
+
+    if (!body.name || !body.type || !body.serialNumber || !body.owner || !body.acquisitionDate) {
+      showToast('Preencha todos os campos obrigatórios', 'error');
+      return;
+    }
+
+    try {
+      if (id) {
+        await fetch(`${API}/${id}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+        showToast('Ativo atualizado com sucesso', 'success');
+      } else {
+        body.id = 'AST' + Date.now().toString().slice(-6);
+        await fetch(API, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+        showToast('Ativo criado com sucesso', 'success');
+      }
+      closeModal();
+      loadAssets();
+    } catch (e) {
+      showToast('Erro ao salvar ativo', 'error');
+    }
+  }
+
+  // Modal Delete
+  function openDeleteModal(id, name) {
+    deleteTargetId = id;
+    document.getElementById('deleteAssetName').textContent = name;
+    document.getElementById('deleteOverlay').classList.add('open');
+  }
+
+  function closeDeleteModal() {
+    document.getElementById('deleteOverlay').classList.remove('open');
+    deleteTargetId = null;
+  }
+
+  async function confirmDelete() {
+    try {
+      await fetch(`${API}/${deleteTargetId}`, { method: 'DELETE' });
+      showToast('Ativo excluído', 'success');
+      closeDeleteModal();
+      loadAssets();
+    } catch (e) {
+      showToast('Erro ao excluir ativo', 'error');
+    }
+  }
+
+  // Toast
+  function showToast(msg, type = '') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = `toast ${type} show`;
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // Close modal on overlay click
+  document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  document.getElementById('deleteOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeDeleteModal();
+  });
+
+  loadAssets();
+</script>
+</body>
+</html>
