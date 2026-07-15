@@ -27,7 +27,7 @@ dbConn.serialize(() => {
     console.log("Tabela 'assets' pronta.");
   });
 
-  const insert = `INSERT OR IGNORE INTO assets (id, name, type, serialNumber, owner, status, acquisitionDate, category) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`;
+  const insert = `INSERT OR IGNORE INTO assets (id, name, type, serialNumber, owner, status, acquisitionDate, category, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))`;
   const stmt = dbConn.prepare(insert);
   seed.forEach((row) => stmt.run(row));
   stmt.finalize(() => {

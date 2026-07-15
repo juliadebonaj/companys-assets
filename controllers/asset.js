@@ -5,6 +5,9 @@ const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
 // Create
 const create = (req, res) => {
+  if (req.body.id && req.body.id.length > 6) {
+    return res.status(400).json({ error: "ID não pode ter mais de 6 caracteres." });
+  }
   Asset.save(req.body, (err, asset) => {
     if (err) return res.status(400).json({ error: err.message });
     res.status(201).json(asset);

@@ -5,18 +5,19 @@ class Asset {
 
   save(asset, callback) {
     const sql = `
-      INSERT INTO assets (id, name, type, serialNumber, owner, status, acquisitionDate, category)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO assets (id, name, type, serialNumber, owner, status, acquisitionDate, category, description)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
     const params = [
       asset.id,
       asset.name,
-      asset.type,
+      asset.category,
       asset.serialNumber,
       asset.owner,
       asset.status,
       asset.acquisitionDate,
-      asset.category || null,
+      asset.category,
+      asset.description || null,
     ];
     this.db.run(sql, params, function (err) {
       callback(err, err ? null : asset);
@@ -26,11 +27,11 @@ class Asset {
   findAll({ sort, order, category, startDate, endDate, dateField } = {}, callback) {
     const ALLOWED_SORT = ["id", "name", "acquisitionDate", "created_at"];
     const ALLOWED_ORDER = ["asc", "desc"];
-    const ALLOWED_DATE_FIELD = ["created_at", "updated_at"];
+    const ALLOWED_DATE_FIELD = ["created_at", "updated_at", "acquisitionDate"];
 
     const col = ALLOWED_SORT.includes(sort) ? sort : "name";
     const dir = ALLOWED_ORDER.includes(order) ? order.toUpperCase() : "ASC";
-    const field = ALLOWED_DATE_FIELD.includes(dateField) ? dateField : "created_at";
+    const field = ALLOWED_DATE_FIELD.includes(dateField) ? dateField : "acquisitionDate";
 
     const conditions = ["1=1"];
     const params = [];
@@ -56,17 +57,18 @@ class Asset {
   update(id, asset, callback) {
     const sql = `
       UPDATE assets
-      SET name = ?, type = ?, serialNumber = ?, owner = ?, status = ?, acquisitionDate = ?, category = ?, updated_at = CURRENT_TIMESTAMP
+      SET name = ?, type = ?, serialNumber = ?, owner = ?, status = ?, acquisitionDate = ?, category = ?, description = ?, updated_at = CURRENT_TIMESTAMP
       WHERE id = ?
     `;
     const params = [
       asset.name,
-      asset.type,
+      asset.category,
       asset.serialNumber,
       asset.owner,
       asset.status,
       asset.acquisitionDate,
-      asset.category || null,
+      asset.category,
+      asset.description || null,
       id,
     ];
     this.db.run(sql, params, function (err) {

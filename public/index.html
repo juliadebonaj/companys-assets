@@ -10,52 +10,50 @@
 
     body {
       font-family: "72", "72full", Arial, sans-serif;
-      background: #f5f6f7;
+      background: #f0f4f4;
       color: #32363a;
       min-height: 100vh;
     }
 
     /* Shell Bar */
     .shell-bar {
-      background: #0070f2;
+      background: #0d3b3a;
       color: #fff;
       display: flex;
       align-items: center;
       gap: 12px;
       padding: 0 24px;
       height: 48px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
     .shell-bar .logo { font-size: 18px; font-weight: 700; letter-spacing: 1px; }
-    .shell-bar .subtitle { font-size: 13px; opacity: 0.85; }
     .shell-bar .spacer { flex: 1; }
     .shell-bar .user-icon {
       width: 32px; height: 32px; border-radius: 50%;
-      background: #fff; color: #0070f2;
+      background: rgba(255,255,255,0.3); color: #fff;
       display: flex; align-items: center; justify-content: center;
-      font-size: 14px; font-weight: 700; cursor: pointer;
+      font-size: 14px; cursor: pointer;
     }
 
-    /* Page Content */
-    .page { padding: 24px; max-width: 1200px; margin: 0 auto; }
+    /* Page */
+    .page { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
     .page-title {
       font-size: 20px; font-weight: 600; color: #32363a;
       margin-bottom: 16px;
       display: flex; align-items: center; gap: 8px;
     }
-    .page-title svg { color: #0070f2; }
 
     /* Toolbar */
     .toolbar {
       display: flex; align-items: center; gap: 8px;
-      margin-bottom: 16px; flex-wrap: wrap;
+      margin-bottom: 16px; flex-wrap: nowrap; overflow-x: auto;
     }
     .toolbar .spacer { flex: 1; }
 
     .search-box {
       display: flex; align-items: center;
-      border: 1px solid #bcc3ca; border-radius: 4px;
+      border: 1px solid #d0d7d7; border-radius: 4px;
       background: #fff; padding: 0 8px; gap: 6px;
       height: 36px; min-width: 240px;
     }
@@ -70,89 +68,129 @@
       display: inline-flex; align-items: center; gap: 6px;
       padding: 0 16px; height: 36px; border-radius: 4px;
       font-size: 14px; font-weight: 600; cursor: pointer;
-      border: none; transition: background 0.15s;
+      border: none; transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
     }
-    .btn-primary { background: #0070f2; color: #fff; }
-    .btn-primary:hover { background: #0057b7; }
-    .btn-ghost {
-      background: #fff; color: #0070f2;
-      border: 1px solid #0070f2;
-    }
-    .btn-ghost:hover { background: #e8f1fd; }
-    .btn-danger { background: #fff; color: #bb0000; border: 1px solid #bb0000; }
-    .btn-danger:hover { background: #ffeaea; }
+    .btn-primary { background: #167c7b; color: #fff; }
+    .btn-primary:hover { background: #0d5f5e; }
+    .btn-ghost { background: #fff; color: #167c7b; border: 1px solid #4bb0ae; }
+    .btn-ghost:hover { background: #eaf6f6; }
+    .btn-danger { background: #fff; color: #b23a3a; border: 1px solid #d98a8a; }
+    .btn-danger:hover { background: #fdf0f0; }
     .btn-sm { height: 28px; padding: 0 10px; font-size: 12px; }
 
     /* Table */
     .table-wrap {
       background: #fff;
       border-radius: 8px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
       overflow: hidden;
+      border: 1px solid #e2e8e8;
     }
     table { width: 100%; border-collapse: collapse; }
-    thead tr { background: #f5f6f7; }
+    thead tr { background: #135e5d; }
     th {
       text-align: left; padding: 10px 16px;
-      font-size: 12px; font-weight: 700;
-      color: #6a7178; text-transform: uppercase;
-      letter-spacing: 0.5px;
-      border-bottom: 2px solid #e5e5e5;
+      font-size: 11px; font-weight: 700;
+      color: #d6f0ef; text-transform: uppercase;
+      letter-spacing: 0.6px;
     }
     td {
-      padding: 12px 16px; font-size: 14px;
-      border-bottom: 1px solid #f0f0f0;
+      padding: 14px 16px; font-size: 14px;
+      border-bottom: 1px solid #eef4f4;
       vertical-align: middle;
     }
     tr:last-child td { border-bottom: none; }
-    tr:hover td { background: #f5f9ff; }
+    tr:hover td { background: #f2fafa; }
 
     /* Status Badge */
     .badge {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 10px; border-radius: 12px;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 12px;
       font-size: 12px; font-weight: 600;
     }
-    .badge-in_use    { background: #e8f5e9; color: #1b7c3d; }
-    .badge-in_stock  { background: #e8f1fd; color: #0057b7; }
-    .badge-maintenance { background: #fff3e0; color: #c15700; }
-    .badge-retired   { background: #ffeaea; color: #bb0000; }
+    .badge-in_use      { background: #e3f5e8; color: #1e7d3c; }        /* verde - ativo */
+    .badge-in_stock    { background: #e4eefc; color: #1a5fb4; }        /* azul - em estoque */
+    .badge-maintenance { background: #fff3e0; color: #b06000; }        /* laranja - manutenção */
+    .badge-retired     { background: #ececf0; color: #5c6270; }        /* cinza - aposentado */
+    .badge-ordered     { background: #f3e9fb; color: #7b3fae; }        /* roxo - encomenda */
+    .badge-in_transit  { background: #e0f5f7; color: #0c7a8c; }        /* ciano - em trânsito */
 
-    .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      display: inline-block;
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot-in_use      { background: #1e7d3c; }
+    .dot-in_stock    { background: #1a5fb4; }
+    .dot-maintenance { background: #b06000; }
+    .dot-retired     { background: #5c6270; }
+    .dot-ordered     { background: #7b3fae; }
+    .dot-in_transit  { background: #0c7a8c; }
+
+    /* Sortable columns */
+    th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+    th.sortable:hover { background: #0d4746; }
+    th.sortable.sort-asc .sort-icon::after  { content: ' ▲'; font-size: 10px; color: #7dd5d8; }
+    th.sortable.sort-desc .sort-icon::after { content: ' ▼'; font-size: 10px; color: #7dd5d8; }
+    th.sortable:not(.sort-asc):not(.sort-desc) .sort-icon::after { content: ' ⇅'; font-size: 10px; color: rgba(255,255,255,0.35); }
+
+    /* Column widths */
+    table th:nth-child(1), table td:nth-child(1) { width: 90px; max-width: 90px; }
+    table td:nth-child(1) code {
+      display: block; overflow: hidden; text-overflow: ellipsis;
+      white-space: nowrap; max-width: 90px;
     }
-    .dot-in_use { background: #1b7c3d; }
-    .dot-in_stock { background: #0057b7; }
-    .dot-maintenance { background: #c15700; }
-    .dot-retired { background: #bb0000; }
+
+    /* Pagination */
+    .pagination {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; background: #fff;
+      border-top: 1px solid #e2e8e8;
+      font-size: 13px; color: #6a7178;
+    }
+    .pagination-pages { display: flex; align-items: center; gap: 4px; }
+    .page-btn {
+      min-width: 32px; height: 32px; border-radius: 4px;
+      border: 1px solid #d0d7d7; background: #fff;
+      color: #32363a; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .page-btn:hover { border-color: #4bb0ae; color: #167c7b; }
+    .page-btn.active { background: #167c7b; color: #fff; border-color: #167c7b; font-weight: 700; }
+    .page-btn:disabled { opacity: 0.4; cursor: default; pointer-events: none; }
 
     /* Actions column */
-    .actions { display: flex; gap: 6px; }
+    .actions { display: flex; gap: 10px; }
+    .btn-action {
+      width: 32px; padding: 0; justify-content: center;
+      background: #fff; border-radius: 4px; cursor: pointer;
+      display: inline-flex; align-items: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-view   { border: 1px solid #b8c9e0; }
+    .btn-view:hover   { background: #eef4fc; border-color: #1a5fb4; }
+    .btn-edit   { border: 1px solid #9dd2d0; }
+    .btn-edit:hover   { background: #eaf6f6; border-color: #167c7b; }
+    .btn-del    { border: 1px solid #e3b3b3; }
+    .btn-del:hover    { background: #fdf0f0; border-color: #b23a3a; }
 
     /* Empty state */
-    .empty-state {
-      text-align: center; padding: 60px 20px; color: #6a7178;
-    }
+    .empty-state { text-align: center; padding: 60px 20px; color: #6a7178; }
     .empty-state svg { margin-bottom: 12px; opacity: 0.4; }
     .empty-state p { font-size: 15px; }
 
-    /* Modal Overlay */
+    /* Modal */
     .modal-overlay {
       display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,0.4); z-index: 100;
+      background: rgba(0,0,0,0.45); z-index: 100;
       align-items: center; justify-content: center;
     }
     .modal-overlay.open { display: flex; }
-
     .modal {
       background: #fff; border-radius: 8px;
       box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-      width: 480px; max-width: 95vw;
-      overflow: hidden;
+      width: 480px; max-width: 95vw; overflow: hidden;
     }
     .modal-header {
-      background: #0070f2; color: #fff;
+      background: #135e5d; color: #fff;
       padding: 14px 20px;
       display: flex; align-items: center; justify-content: space-between;
     }
@@ -161,22 +199,22 @@
       background: none; border: none; color: #fff;
       cursor: pointer; font-size: 20px; line-height: 1;
     }
-    .modal-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; background: #fff; }
     .modal-footer {
-      padding: 12px 20px;
-      display: flex; justify-content: flex-end; gap: 8px;
-      border-top: 1px solid #e5e5e5;
+      padding: 12px 20px; display: flex; justify-content: flex-end; gap: 8px;
+      border-top: 1px solid #e8ecec; background: #fff;
     }
 
     .form-row { display: flex; flex-direction: column; gap: 4px; }
     .form-row label { font-size: 12px; font-weight: 600; color: #6a7178; }
     .form-row input, .form-row select {
-      border: 1px solid #bcc3ca; border-radius: 4px;
-      padding: 8px 10px; font-size: 14px; color: #32363a;
+      border: 1px solid #d0d7d7; border-radius: 4px;
+      padding: 0 10px; font-size: 14px; color: #32363a;
       outline: none; transition: border 0.15s;
+      height: 36px; width: 100%; background: #fff;
     }
-    .form-row input:focus, .form-row select:focus { border-color: #0070f2; }
-    .form-row.required label::after { content: " *"; color: #bb0000; }
+    .form-row input:focus, .form-row select:focus { border-color: #167c7b; box-shadow: 0 0 0 2px rgba(22,124,123,0.15); }
+    .form-row.required label::after { content: " *"; color: #b23a3a; }
 
     /* Toast */
     .toast {
@@ -190,31 +228,21 @@
       transition: all 0.3s;
     }
     .toast.show { transform: translateY(0); opacity: 1; }
-    .toast.success { background: #1b7c3d; }
-    .toast.error { background: #bb0000; }
+    .toast.success { background: #167c7b; }
+    .toast.error { background: #b23a3a; }
 
     /* Info bar */
-    .info-bar {
-      font-size: 13px; color: #6a7178;
-      margin-bottom: 8px;
-    }
+    .info-bar { font-size: 13px; color: #6a7178; margin-bottom: 8px; }
 
     /* Filter bar */
-    .filter-bar {
-      display: flex; align-items: center; gap: 8px;
-      margin-bottom: 16px; flex-wrap: wrap;
-    }
-    .filter-bar select, .filter-bar input[type="date"] {
-      height: 36px; border: 1px solid #bcc3ca;
+    .filter-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .toolbar select, .toolbar input[type="date"] {
+      height: 36px; border: 1px solid #d0d7d7;
       border-radius: 4px; padding: 0 8px; font-size: 14px;
       color: #32363a; background: #fff; outline: none;
     }
-    .filter-bar select:focus, .filter-bar input[type="date"]:focus {
-      border-color: #0070f2;
-    }
-    .filter-label {
-      font-size: 12px; font-weight: 600; color: #6a7178;
-    }
+    .toolbar select:focus, .toolbar input[type="date"]:focus { border-color: #167c7b; }
+    .filter-label { font-size: 12px; font-weight: 600; color: #6a7178; }
   </style>
 </head>
 <body>
@@ -225,8 +253,8 @@
   <div class="spacer"></div>
   <div class="user-icon">
     <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
-      <circle cx="12" cy="8" r="4" stroke="#0070f2" stroke-width="2"/>
-      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#0070f2" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="8" r="4" stroke="#fff" stroke-width="2"/>
+      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
     </svg>
   </div>
 </div>
@@ -234,10 +262,7 @@
 <!-- Page -->
 <div class="page">
   <div class="page-title">
-    <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
-      <path d="M2 7h20M2 12h20M2 17h20" stroke="#0070f2" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-    Ativos de TI
+    Company's Assets
   </div>
 
   <div class="toolbar">
@@ -246,10 +271,19 @@
         <circle cx="11" cy="11" r="7" stroke="#6a7178" stroke-width="2"/>
         <path d="M16.5 16.5l4 4" stroke="#6a7178" stroke-width="2" stroke-linecap="round"/>
       </svg>
-      <input id="searchInput" type="text" placeholder="Buscar por nome, tipo ou proprietário..."/>
+      <input id="searchInput" type="text" placeholder="Buscar por nome ou proprietário..."/>
     </div>
+    <span class="filter-label">Categoria:</span>
+    <select id="filterCategory" onchange="applyFilters()">
+      <option value="">Todas</option>
+    </select>
+    <span class="filter-label">Aquisição de:</span>
+    <input type="date" id="filterStart" title="Data inicial"/>
+    <span class="filter-label">até:</span>
+    <input type="date" id="filterEnd" title="Data final"/>
+    <button class="btn btn-ghost" onclick="applyFilters()">Filtrar</button>
+    <button class="btn btn-ghost" onclick="clearFilters()">Limpar</button>
     <div class="spacer"></div>
-    <span class="info-bar" id="countInfo"></span>
     <button class="btn btn-primary" onclick="openCreateModal()">
       <svg width="16" height="16" fill="none" viewBox="0 0 24 24">
         <path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
@@ -258,40 +292,23 @@
     </button>
   </div>
 
-  <div class="filter-bar">
-    <span class="filter-label">Categoria:</span>
-    <select id="filterCategory">
-      <option value="">Todas</option>
-    </select>
-    <span class="filter-label">De:</span>
-    <input type="date" id="filterStart" title="Data inicial"/>
-    <span class="filter-label">Até:</span>
-    <input type="date" id="filterEnd" title="Data final"/>
-    <select id="filterDateField">
-      <option value="created_at">Criado em</option>
-      <option value="updated_at">Atualizado em</option>
-    </select>
-    <button class="btn btn-ghost" onclick="applyFilters()">Filtrar</button>
-    <button class="btn btn-ghost" onclick="clearFilters()">Limpar</button>
-  </div>
-
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
-          <th>ID</th>
-          <th>Nome</th>
-          <th>Tipo</th>
-          <th>Categoria</th>
-          <th>Nº de Série</th>
-          <th>Proprietário</th>
-          <th>Status</th>
-          <th>Aquisição</th>
+          <th class="sortable" onclick="sortBy('id')" data-col="id">ID <span class="sort-icon"></span></th>
+          <th class="sortable" onclick="sortBy('name')" data-col="name">Nome <span class="sort-icon"></span></th>
+          <th class="sortable" onclick="sortBy('category')" data-col="category">Categoria <span class="sort-icon"></span></th>
+          <th class="sortable" onclick="sortBy('status')" data-col="status">Status <span class="sort-icon"></span></th>
+          <th class="sortable" onclick="sortBy('owner')" data-col="owner">Proprietário <span class="sort-icon"></span></th>
+          <th class="sortable" onclick="sortBy('serialNumber')" data-col="serialNumber">Nº de Série <span class="sort-icon"></span></th>
+          <th class="sortable" onclick="sortBy('acquisitionDate')" data-col="acquisitionDate">Aquisição <span class="sort-icon"></span></th>
+          <th class="sortable" onclick="sortBy('updated_at')" data-col="updated_at">Última Edição <span class="sort-icon"></span></th>
           <th>Ações</th>
         </tr>
       </thead>
       <tbody id="assetsTable">
-        <tr><td colspan="9"><div class="empty-state">
+        <tr><td colspan="10"><div class="empty-state">
           <svg width="48" height="48" fill="none" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="10" stroke="#6a7178" stroke-width="1.5"/>
             <path d="M12 8v4M12 16h.01" stroke="#6a7178" stroke-width="2" stroke-linecap="round"/>
@@ -300,6 +317,10 @@
         </div></td></tr>
       </tbody>
     </table>
+    <div class="pagination" id="pagination" style="display:none;">
+    <div class="pagination-pages" id="paginationPages"></div>
+      <span id="paginationInfo"></span>
+    </div>
   </div>
 </div>
 
@@ -317,16 +338,9 @@
         <input type="text" id="fieldName" placeholder="Ex: MacBook Pro 14"/>
       </div>
       <div class="form-row required">
-        <label>Tipo</label>
+        <label>Categoria</label>
         <select id="fieldType">
           <option value="">Selecione...</option>
-          <option value="Notebook">Notebook</option>
-          <option value="Monitor">Monitor</option>
-          <option value="Mobile">Mobile</option>
-          <option value="Network">Network</option>
-          <option value="Peripheral">Peripheral</option>
-          <option value="Server">Server</option>
-          <option value="Other">Other</option>
         </select>
       </div>
       <div class="form-row required">
@@ -344,6 +358,8 @@
           <option value="in_stock">Em estoque</option>
           <option value="maintenance">Manutenção</option>
           <option value="retired">Aposentado</option>
+          <option value="ordered">Encomenda</option>
+          <option value="in_transit">Em trânsito</option>
         </select>
       </div>
       <div class="form-row required">
@@ -351,8 +367,8 @@
         <input type="date" id="fieldDate"/>
       </div>
       <div class="form-row">
-        <label>Categoria</label>
-        <input type="text" id="fieldCategory" placeholder="Ex: Notebooks"/>
+        <label>Descrição</label>
+        <textarea id="fieldDescription" placeholder="Ex: Ativo em uso pelo setor de TI, aguardando manutenção..." rows="3" style="height:auto;padding:8px 10px;resize:vertical;font-size:14px;font-family:inherit;border:1px solid #bcc3ca;border-radius:4px;outline:none;width:100%;box-sizing:border-box;"></textarea>
       </div>
     </div>
     <div class="modal-footer">
@@ -382,10 +398,36 @@
       <button class="btn btn-ghost" onclick="closeDeleteModal()">Cancelar</button>
       <button class="btn btn-danger" onclick="confirmDelete()">
         <svg width="14" height="14" fill="none" viewBox="0 0 24 24">
-          <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke="#bb0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke="#b23a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         Excluir
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Visualizar -->
+<div class="modal-overlay" id="viewOverlay">
+  <div class="modal" style="width:640px;">
+    <div class="modal-header">
+      <h2>Detalhes do Ativo</h2>
+      <button class="close-btn" onclick="closeViewModal()">&times;</button>
+    </div>
+    <div class="modal-body" style="gap:10px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div><div style="font-size:11px;font-weight:700;color:#6a7178;text-transform:uppercase;margin-bottom:4px;">ID</div><div id="viewId" style="font-size:14px;"></div></div>
+        <div><div style="font-size:11px;font-weight:700;color:#6a7178;text-transform:uppercase;margin-bottom:4px;">Status</div><div id="viewStatus"></div></div>
+        <div><div style="font-size:11px;font-weight:700;color:#6a7178;text-transform:uppercase;margin-bottom:4px;">Nome</div><div id="viewName" style="font-size:14px;font-weight:600;"></div></div>
+        <div><div style="font-size:11px;font-weight:700;color:#6a7178;text-transform:uppercase;margin-bottom:4px;">Categoria</div><div id="viewCategory" style="font-size:14px;"></div></div>
+        <div><div style="font-size:11px;font-weight:700;color:#6a7178;text-transform:uppercase;margin-bottom:4px;">Proprietário</div><div id="viewOwner" style="font-size:14px;"></div></div>
+        <div><div style="font-size:11px;font-weight:700;color:#6a7178;text-transform:uppercase;margin-bottom:4px;">Nº de Série</div><div id="viewSerial" style="font-size:14px;"></div></div>
+        <div><div style="font-size:11px;font-weight:700;color:#6a7178;text-transform:uppercase;margin-bottom:4px;">Data de Aquisição</div><div id="viewDate" style="font-size:14px;"></div></div>
+        <div><div style="font-size:11px;font-weight:700;color:#6a7178;text-transform:uppercase;margin-bottom:4px;">Última Edição</div><div id="viewUpdated" style="font-size:14px;"></div></div>
+        <div id="viewDescriptionWrap"><div style="font-size:11px;font-weight:700;color:#6a7178;text-transform:uppercase;margin-bottom:4px;">Descrição</div><div id="viewDescription" style="font-size:14px;color:#32363a;line-height:1.5;"></div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeViewModal()">Fechar</button>
     </div>
   </div>
 </div>
@@ -397,12 +439,39 @@
   const API = '/assets';
   let allAssets = [];
   let deleteTargetId = null;
+  let sortCol = null;
+  let sortDir = 'asc';
+
+  function sortBy(col) {
+    if (sortCol === col) {
+      sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+    } else {
+      sortCol = col;
+      sortDir = 'asc';
+    }
+    document.querySelectorAll('th.sortable').forEach(th => {
+      th.classList.remove('sort-asc', 'sort-desc');
+      if (th.dataset.col === col) th.classList.add(sortDir === 'asc' ? 'sort-asc' : 'sort-desc');
+    });
+    const sorted = [...currentAssets].sort((a, b) => {
+      const va = (a[col] || '').toString().toLowerCase();
+      const vb = (b[col] || '').toString().toLowerCase();
+      if (va < vb) return sortDir === 'asc' ? -1 : 1;
+      if (va > vb) return sortDir === 'asc' ? 1 : -1;
+      return 0;
+    });
+    currentAssets = sorted;
+    currentPage = 1;
+    renderPage();
+  }
 
   const statusLabel = {
     in_use: 'Em uso',
     in_stock: 'Em estoque',
     maintenance: 'Manutenção',
-    retired: 'Aposentado'
+    retired: 'Aposentado',
+    ordered: 'Encomenda',
+    in_transit: 'Em trânsito'
   };
 
   async function loadAssets() {
@@ -419,12 +488,21 @@
     try {
       const res = await fetch(`${API}/categories`);
       const cats = await res.json();
-      const sel = document.getElementById('filterCategory');
-      sel.innerHTML = '<option value="">Todas</option>';
+
+      const filterSel = document.getElementById('filterCategory');
+      filterSel.innerHTML = '<option value="">Todas</option>';
+
+      const formSel = document.getElementById('fieldType');
+      formSel.innerHTML = '<option value="">Selecione...</option>';
+
       cats.forEach(c => {
-        const opt = document.createElement('option');
-        opt.value = c; opt.textContent = c;
-        sel.appendChild(opt);
+        const opt1 = document.createElement('option');
+        opt1.value = c; opt1.textContent = c;
+        filterSel.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = c; opt2.textContent = c;
+        formSel.appendChild(opt2);
       });
     } catch (e) {}
   }
@@ -433,12 +511,11 @@
     const category = document.getElementById('filterCategory').value;
     const startDate = document.getElementById('filterStart').value;
     const endDate = document.getElementById('filterEnd').value;
-    const dateField = document.getElementById('filterDateField').value;
     const params = new URLSearchParams();
     if (category) params.set('category', category);
     if (startDate) params.set('startDate', startDate);
     if (endDate) params.set('endDate', endDate);
-    if (startDate || endDate) params.set('dateField', dateField);
+    if (startDate || endDate) params.set('dateField', 'acquisitionDate');
     fetch(`${API}?${params}`)
       .then(r => r.json())
       .then(renderTable)
@@ -452,28 +529,52 @@
     loadAssets();
   }
 
+  const PAGE_SIZE = 10;
+  let currentPage = 1;
+  let currentAssets = [];
+
   function renderTable(assets) {
+    currentAssets = assets;
+    currentPage = 1;
+    renderPage();
+  }
+
+  function renderPage() {
+    const assets = currentAssets;
     const tbody = document.getElementById('assetsTable');
-    document.getElementById('countInfo').textContent = `${assets.length} ativo(s)`;
+    const total = assets.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const end = Math.min(start + PAGE_SIZE, total);
+    const page = assets.slice(start, end);
+
+    const pagination = document.getElementById('pagination');
+    const paginationInfo = document.getElementById('paginationInfo');
+    const paginationPages = document.getElementById('paginationPages');
 
     if (assets.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state">
+      tbody.innerHTML = `<tr><td colspan="10"><div class="empty-state">
         <svg width="48" height="48" fill="none" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="10" stroke="#6a7178" stroke-width="1.5"/>
           <path d="M12 8v4M12 16h.01" stroke="#6a7178" stroke-width="2" stroke-linecap="round"/>
         </svg>
         <p>Nenhum ativo encontrado.</p>
       </div></td></tr>`;
+      pagination.style.display = 'none';
       return;
     }
 
-    tbody.innerHTML = assets.map(a => `
+    tbody.innerHTML = page.map(a => `
       <tr>
         <td><code style="font-size:12px;color:#6a7178;">${a.id}</code></td>
         <td><strong>${a.name}</strong></td>
-        <td>${a.type}</td>
         <td>${a.category || '<span style="color:#bcc3ca">—</span>'}</td>
-        <td><code style="font-size:12px;">${a.serialNumber}</code></td>
+        <td>
+          <span class="badge badge-${a.status}">
+            <span class="dot dot-${a.status}"></span>
+            ${statusLabel[a.status] || a.status}
+          </span>
+        </td>
         <td>
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:4px;">
             <circle cx="12" cy="8" r="4" stroke="#6a7178" stroke-width="1.5"/>
@@ -481,32 +582,50 @@
           </svg>
           ${a.owner}
         </td>
-        <td>
-          <span class="badge badge-${a.status}">
-            <span class="dot dot-${a.status}"></span>
-            ${statusLabel[a.status] || a.status}
-          </span>
-        </td>
+        <td><code style="font-size:12px;">${a.serialNumber}</code></td>
         <td>${formatDate(a.acquisitionDate)}</td>
+        <td style="color:#6a7178;font-size:13px;white-space:nowrap;">${formatDateTime(a.updated_at)}</td>
         <td>
           <div class="actions">
-            <button class="btn btn-ghost btn-sm" onclick='openEditModal(${JSON.stringify(a)})' title="Editar">
-              <svg width="13" height="13" fill="none" viewBox="0 0 24 24">
-                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="#0070f2" stroke-width="2" stroke-linecap="round"/>
-                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="#0070f2" stroke-width="2" stroke-linecap="round"/>
+            <button class="btn-action btn-view btn-sm" data-action="view" data-id="${a.id}" title="Visualizar">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="#1a5fb4" stroke-width="2"/>
+                <circle cx="12" cy="12" r="3" stroke="#1a5fb4" stroke-width="2"/>
               </svg>
-              Editar
             </button>
-            <button class="btn btn-danger btn-sm" onclick="openDeleteModal('${a.id}','${a.name}')" title="Excluir">
-              <svg width="13" height="13" fill="none" viewBox="0 0 24 24">
-                <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke="#bb0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <button class="btn-action btn-edit btn-sm" data-action="edit" data-id="${a.id}" title="Editar">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24">
+                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="#167c7b" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="#167c7b" stroke-width="2" stroke-linecap="round"/>
               </svg>
-              Excluir
+            </button>
+            <button class="btn-action btn-del btn-sm" data-action="delete" data-id="${a.id}" data-name="${a.name.replace(/"/g, '&quot;')}" title="Excluir">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24">
+                <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke="#b23a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </button>
           </div>
         </td>
       </tr>
     `).join('');
+
+    pagination.style.display = 'flex';
+    paginationInfo.textContent = `Mostrando ${start + 1}–${end} de ${total} ativo(s)`;
+
+    let pages = '';
+    pages += `<button class="page-btn" onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>&#8249;</button>`;
+    for (let i = 1; i <= totalPages; i++) {
+      pages += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+    }
+    pages += `<button class="page-btn" onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>&#8250;</button>`;
+    paginationPages.innerHTML = pages;
+  }
+
+  function goToPage(page) {
+    const totalPages = Math.ceil(currentAssets.length / PAGE_SIZE);
+    if (page < 1 || page > totalPages) return;
+    currentPage = page;
+    renderPage();
   }
 
   function typeIcon(type) {
@@ -523,14 +642,39 @@
     return `${day}/${m}/${y}`;
   }
 
-  // Search
+  function formatDateTime(dt) {
+    if (!dt) return '—';
+    const [date, time] = dt.split(' ');
+    const [y, m, day] = date.split('-');
+    return time ? `${day}/${m}/${y} ${time.slice(0, 5)}` : `${day}/${m}/${y}`;
+  }
+
+  // Table action delegation
+  document.getElementById('assetsTable').addEventListener('click', function(e) {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    const asset = allAssets.find(a => a.id === id) || currentAssets.find(a => a.id === id);
+    if (!asset) return;
+    const action = btn.dataset.action;
+    if (action === 'view') openViewModal(asset);
+    else if (action === 'edit') openEditModal(asset);
+    else if (action === 'delete') openDeleteModal(asset.id, asset.name);
+  });
+
+  // Search — considera o início de cada palavra
+  function matchesWordStart(text, query) {
+    if (!text) return false;
+    return text.toLowerCase().split(/\s+/).some(word => word.startsWith(query));
+  }
+
   document.getElementById('searchInput').addEventListener('input', function() {
-    const q = this.value.toLowerCase();
+    const q = this.value.toLowerCase().trim();
+    if (!q) { renderTable(allAssets); return; }
     const filtered = allAssets.filter(a =>
-      a.name.toLowerCase().includes(q) ||
-      a.type.toLowerCase().includes(q) ||
-      a.owner.toLowerCase().includes(q) ||
-      a.id.toLowerCase().includes(q)
+      matchesWordStart(a.name, q) ||
+      matchesWordStart(a.owner, q) ||
+      a.id.toLowerCase().startsWith(q)
     );
     renderTable(filtered);
   });
@@ -545,7 +689,7 @@
     document.getElementById('fieldOwner').value = '';
     document.getElementById('fieldStatus').value = 'in_use';
     document.getElementById('fieldDate').value = new Date().toISOString().split('T')[0];
-    document.getElementById('fieldCategory').value = '';
+    document.getElementById('fieldDescription').value = '';
     document.getElementById('modalOverlay').classList.add('open');
   }
 
@@ -553,12 +697,12 @@
     document.getElementById('modalTitle').textContent = 'Editar Ativo';
     document.getElementById('fieldId').value = asset.id;
     document.getElementById('fieldName').value = asset.name;
-    document.getElementById('fieldType').value = asset.type;
+    document.getElementById('fieldType').value = asset.category;
     document.getElementById('fieldSerial').value = asset.serialNumber;
     document.getElementById('fieldOwner').value = asset.owner;
     document.getElementById('fieldStatus').value = asset.status;
     document.getElementById('fieldDate').value = asset.acquisitionDate;
-    document.getElementById('fieldCategory').value = asset.category || '';
+    document.getElementById('fieldDescription').value = asset.description || '';
     document.getElementById('modalOverlay').classList.add('open');
   }
 
@@ -570,15 +714,16 @@
     const id = document.getElementById('fieldId').value;
     const body = {
       name: document.getElementById('fieldName').value.trim(),
-      type: document.getElementById('fieldType').value,
+      category: document.getElementById('fieldType').value,
       serialNumber: document.getElementById('fieldSerial').value.trim(),
       owner: document.getElementById('fieldOwner').value.trim(),
       status: document.getElementById('fieldStatus').value,
       acquisitionDate: document.getElementById('fieldDate').value,
-      category: document.getElementById('fieldCategory').value.trim() || null,
+      description: document.getElementById('fieldDescription').value.trim() || null,
+      category: document.getElementById('fieldType').value || null,
     };
 
-    if (!body.name || !body.type || !body.serialNumber || !body.owner || !body.acquisitionDate) {
+    if (!body.name || !body.category || !body.serialNumber || !body.owner || !body.acquisitionDate) {
       showToast('Preencha todos os campos obrigatórios', 'error');
       return;
     }
@@ -588,7 +733,7 @@
         await fetch(`${API}/${id}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
         showToast('Ativo atualizado com sucesso', 'success');
       } else {
-        body.id = 'AST' + Date.now().toString().slice(-6);
+        body.id = Math.random().toString(36).slice(2, 8).toUpperCase();
         await fetch(API, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
         showToast('Ativo criado com sucesso', 'success');
       }
@@ -604,6 +749,26 @@
     deleteTargetId = id;
     document.getElementById('deleteAssetName').textContent = name;
     document.getElementById('deleteOverlay').classList.add('open');
+  }
+
+  function openViewModal(a) {
+    document.getElementById('viewId').textContent = a.id;
+    document.getElementById('viewName').textContent = a.name;
+    document.getElementById('viewCategory').textContent = a.category || '—';
+    document.getElementById('viewOwner').textContent = a.owner;
+    document.getElementById('viewSerial').textContent = a.serialNumber;
+    document.getElementById('viewDate').textContent = formatDate(a.acquisitionDate);
+    document.getElementById('viewUpdated').textContent = formatDateTime(a.updated_at);
+    document.getElementById('viewStatus').innerHTML = `<span class="badge badge-${a.status}"><span class="dot dot-${a.status}"></span>${statusLabel[a.status] || a.status}</span>`;
+    const descWrap = document.getElementById('viewDescriptionWrap');
+    const descEl = document.getElementById('viewDescription');
+    descEl.textContent = a.description || '—';
+    descWrap.style.display = 'block';
+    document.getElementById('viewOverlay').classList.add('open');
+  }
+
+  function closeViewModal() {
+    document.getElementById('viewOverlay').classList.remove('open');
   }
 
   function closeDeleteModal() {
@@ -636,6 +801,9 @@
   });
   document.getElementById('deleteOverlay').addEventListener('click', function(e) {
     if (e.target === this) closeDeleteModal();
+  });
+  document.getElementById('viewOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeViewModal();
   });
 
   loadAssets();
