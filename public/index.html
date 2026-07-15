@@ -87,7 +87,7 @@
       overflow: hidden;
       border: 1px solid #e2e8e8;
     }
-    table { width: 100%; border-collapse: collapse; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
     thead tr { background: #135e5d; }
     th {
       text-align: left; padding: 10px 16px;
@@ -131,11 +131,22 @@
     th.sortable.sort-desc .sort-icon::after { content: ' ▼'; font-size: 10px; color: #7dd5d8; }
     th.sortable:not(.sort-asc):not(.sort-desc) .sort-icon::after { content: ' ⇅'; font-size: 10px; color: rgba(255,255,255,0.35); }
 
-    /* Column widths */
-    table th:nth-child(1), table td:nth-child(1) { width: 90px; max-width: 90px; }
+    /* Column widths — larguras fixas por coluna */
+    table th, table td {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    table th:nth-child(1), table td:nth-child(1) { width: 80px; }   /* ID */
+    table th:nth-child(2), table td:nth-child(2) { width: 230px; }  /* Nome */
+    table th:nth-child(3), table td:nth-child(3) { width: 130px; }  /* Categoria */
+    table th:nth-child(4), table td:nth-child(4) { width: 130px; }  /* Status */
+    table th:nth-child(5), table td:nth-child(5) { width: 180px; }  /* Proprietário */
+    table th:nth-child(6), table td:nth-child(6) { width: 150px; }  /* Nº de Série */
+    table th:nth-child(7), table td:nth-child(7) { width: 110px; }  /* Aquisição */
+    table th:nth-child(8), table td:nth-child(8) { width: 140px; }  /* Última Edição */
+    table th:nth-child(9), table td:nth-child(9) { width: 120px; }  /* Ações */
     table td:nth-child(1) code {
       display: block; overflow: hidden; text-overflow: ellipsis;
-      white-space: nowrap; max-width: 90px;
+      white-space: nowrap;
     }
 
     /* Pagination */
